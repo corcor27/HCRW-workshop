@@ -224,7 +224,7 @@
 <li><a href="#decision-trees">Decision Trees</a></li>
 <li><a href="#random-forest">Random Forest</a></li>
 <li><a href="#deep-learning-neural-networks">Deep Learning &amp; Neural Networks</a></li>
-<li><a href="#tabular-models">Tabular Models</a></li>
+<li><a href="#what-is-an-ai-agent">What Is an AI Agent?</a></li>
 <li><a href="#summary">Summary</a></li>
         </ul></div><!--/div.accordion-body-->
     </div><!--/div.accordion-collapse-->
@@ -322,7 +322,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>How ML/AI Works—A Foundation</h1>
-        <p>Last updated on 2026-07-10 |
+        <p>Last updated on 2026-12-03 |
 
         <a href="https://github.com/corcor27/HCRW-workshop/edit/main/episodes/02-variables_and_basic_data_types.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -805,77 +805,81 @@ large language and multi-modal models.</li>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="tabular-models">Tabular Models<a class="anchor" aria-label="anchor" href="#tabular-models"></a></h2>
-<hr class="half-width"><p>Best For: Standard spreadsheet-style data (vitals logs, comprehensive
-metabolic panels, demographic registries). How it works: Optimised to
-process columns of numbers and categorical values rapidly without
-needing the massive computational power required for images or text.</p>
+</section><section><h2 class="section-heading" id="what-is-an-ai-agent">What Is an AI Agent?<a class="anchor" aria-label="anchor" href="#what-is-an-ai-agent"></a></h2>
+<hr class="half-width"><p>An AI agent is an autonomous software system that perceives its
+environment, reasons through complex goals, and takes actions using
+external tools without step-by-step human guidance. Unlike a standard
+chatbot that waits for a prompt and outputs text, an agent operates in a
+continuous loop until it completes a broader objective.</p>
+<table class="table"><colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup><thead><tr><th align="left">Feature</th>
+<th align="left">Standard Chatbot</th>
+<th align="left">AI Assistant</th>
+<th align="left">AI Agent</th>
+</tr></thead><tbody><tr><td align="left"><strong>Core Role</strong></td>
+<td align="left">Answers single questions</td>
+<td align="left">Helps draft or analyze on command</td>
+<td align="left">Plans and executes multi-step goals</td>
+</tr><tr><td align="left"><strong>Human Involvement</strong></td>
+<td align="left">High (prompts every turn)</td>
+<td align="left">Medium (guides each step)</td>
+<td align="left">Low (sets the goal and reviews results)</td>
+</tr><tr><td align="left"><strong>External Actions</strong></td>
+<td align="left">None (text output only)</td>
+<td align="left">Limited (basic search or file reading)</td>
+<td align="left">Broad (APIs, databases, code, emails)</td>
+</tr><tr><td align="left"><strong>Error Recovery</strong></td>
+<td align="left">Repeats or apologizes</td>
+<td align="left">Asks the user what to do next</td>
+<td align="left">Adjusts its plan and retries automatically</td>
+</tr></tbody></table><div class="section level3">
+<h3 id="core-anatomy-of-an-ai-agent">Core Anatomy of an AI Agent<a class="anchor" aria-label="anchor" href="#core-anatomy-of-an-ai-agent"></a></h3>
+<p>An AI agent combines a Large Language Model (LLM) “brain” with four
+supporting pillars:</p>
+<p><img src="../fig/ai_agent.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+<ol style="list-style-type: decimal"><li><p>Perception: The inputs the agent monitors to understand its
+current state, such as user prompts, incoming emails, database updates,
+or sensor alerts.</p></li>
+<li><p>Reasoning &amp; Planning: The LLM breaks a vague objective into
+smaller sub-tasks, evaluates constraints, and decides the best order of
+operations.</p></li>
+<li><p>Memory:</p></li>
+</ol><ul><li><p>Short-term memory tracks progress within the current task so the
+agent does not repeat work.</p></li>
+<li><p>Long-term memory stores user preferences, past outcomes, and
+institutional knowledge across separate sessions.</p></li>
+</ul><ol start="4" style="list-style-type: decimal"><li>Tools &amp; Action: The “hands” of the agent. Through APIs, web
+browsers, and code interpreters, the agent interacts with external
+software to make real-world changes.</li>
+</ol></div>
 <div class="section level3">
-<h3 id="the-unique-challenge-of-medical-tables">The Unique Challenge of Medical Tables<a class="anchor" aria-label="anchor" href="#the-unique-challenge-of-medical-tables"></a></h3>
-<p>Tabular data is messy because it is heterogeneous. In a single row
-for an ICU patient, a model must simultaneously process:</p>
-<ul><li>Continuous Numerical Values: Lab results (e.g., Potassium: 4.2, WBC:
-11.5).</li>
-<li>Categorical Options: Non-numerical categories (e.g., Blood Type: O+,
-Sex: Female).</li>
-<li>High-Cardinality Data: Hundreds of unique categorical codes (e.g.,
-specific ICD-10 diagnostic codes).</li>
-<li>Missing Data: The reality of medicine. A patient might not have had
-a specific rare lab test ordered, leaving that cell completely
-blank.</li>
+<h3 id="how-agents-think-the-execution-loop">How Agents Think (The Execution Loop)<a class="anchor" aria-label="anchor" href="#how-agents-think-the-execution-loop"></a></h3>
+<p>Most modern agents rely on a ReAct loop rather than following a
+rigid, hard-coded script:</p>
+<ul><li>Step 1 — Goal: A user asks, “Book me a flight to London next Tuesday
+under £400 and add it to my calendar.”</li>
+<li>Step 2 — Thought: The agent realises it needs flight prices before
+touching the calendar.</li>
+<li>Step 3 — Action: It calls a flight-search API for next Tuesday.</li>
+<li>Step 4 — Observation: The API returns three flights; one costs
+£360.</li>
+<li>Step 5 — Thought &amp; Action: Since £360 meets the budget
+constraint, the agent calls the booking API, receives a confirmation
+code, and writes the event to the calendar API.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="the-gold-standard-gradient-boosted-decision-trees-gbdts">The Gold Standard: Gradient Boosted Decision Trees (GBDTs)<a class="anchor" aria-label="anchor" href="#the-gold-standard-gradient-boosted-decision-trees-gbdts"></a></h3>
-<p>While we previously looked at Random Forests (where hundreds of trees
-vote simultaneously in parallel), the absolute kings of tabular data are
-Gradient Boosted Decision Trees (popularised by frameworks like XGBoost,
-LightGBM, and CatBoost). Instead of building trees independently, GBDTs
-build trees sequentially, with each new tree acting as a correction
-mechanism for the mistakes of the previous ones.</p>
-<p><img src="../fig/gradient_boost.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
-</div>
-<div class="section level3">
-<h3 id="the-error-correction-mechanics">The Error-Correction Mechanics<a class="anchor" aria-label="anchor" href="#the-error-correction-mechanics"></a></h3>
-<p>Imagine we are training a model to predict a patient’s total length
-of hospital stay (in days) based on their admission vitals:</p>
-<ul><li>Tree 1 (The Base Guess): Tree 1 looks at the data and makes a crude
-initial prediction. For Patient A, it predicts a stay of 5 days.
-However, the patient actually stays for 8 days.</li>
-<li>Calculate the Residual: The model calculates the error (the
-residual): Actual (8) - Prediction (5) = +3 days</li>
-<li>Tree 2 (The Correction): Tree 2 is not trained to predict the total
-length of stay. It is trained specifically to predict the error (+3). If
-Tree 2 successfully predicts +2.5, the combined prediction of the model
-becomes: 5+ 2.5 = 7.5 days</li>
-<li>Iteration: This loop repeats hundreds of times. The final prediction
-formula updates sequentially: Fm (x) = Fm -1(x) + mhm(x) Where Fm-1(x)
-is the aggregated prediction from all previous trees, hm(x) is the new
-tree targeting the remaining errors, and <span class="math inline">\(\gamma_m\)</span> is a shrinking factor (learning
-rate) to prevent the model from overcorrecting too fast.</li>
+<h3 id="common-agent-design-patterns">Common Agent Design Patterns<a class="anchor" aria-label="anchor" href="#common-agent-design-patterns"></a></h3>
+<p>As problems grow in complexity, developers organise agents into
+distinct architectures:</p>
+<ul><li>Single-Agent Systems: One model handles planning, tool calls, and
+verification on its own—best for focused, predictable tasks.</li>
+<li>Multi-Agent Collaboration: Specialised agents divide labour. For
+example, a Researcher Agent gathers facts, a Writer Agent drafts a
+report, and a Critic Agent checks the draft for accuracy before
+delivery.</li>
+<li>Human-in-the-Loop (HITL): The agent pauses execution and requests
+human approval before taking high-stakes actions, such as sending money,
+deleting records, or publishing external communications.</li>
 </ul></div>
-<div class="section level3">
-<h3 id="handling-categorical-data-via-embeddings">Handling Categorical Data via Embeddings<a class="anchor" aria-label="anchor" href="#handling-categorical-data-via-embeddings"></a></h3>
-<p>Traditional models struggle with text categories like “Diagnosis:
-Heart Failure.” To process this, modern tabular architectures use
-Categorical Embeddings (similar to how Transformers process words).
-Instead of converting a diagnosis into a meaningless, arbitrary number,
-the model converts it into a small vector of floating numbers. During
-training, the model adjusts these numbers so that clinically similar
-diagnoses (like Heart Failure and Cardiomyopathy) end up with highly
-similar mathematical coordinates, helping the model generalise across
-related diseases. ### Why Deep Learning Often Loses to Trees on Tables
-It surprises many clinicians to learn that for standard tabular data,
-deep artificial neural networks are frequently outperformed by basic
-tree-based models like XGBoost. There are three primary reasons for
-this:</p>
-<p><img src="../fig/tableau_table.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
-<p>The Modern Exception (Tabular Transformers): In recent years,
-architectures like TabNet and FT-Transformer have brought self-attention
-mechanisms to tables, treating each column header like a token in a
-sentence. While powerful for massive datasets with hundreds of millions
-of rows, GBDTs remain the pragmatic benchmark for typical hospital-scale
-databases.</p>
-</div>
 </section><section><h2 class="section-heading" id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a></h2>
 <hr class="half-width"><p>Key Takeaway: Traditional ML requires human-guided checklists
 (Feature Engineering), whereas Deep Learning develops internal intuition
@@ -980,8 +984,8 @@ texture on a pathology slide without being told what to look for).</li>
   "url": "https://swcarpentry.github.io/python-novice-inflammation/instructor/02-variables_and_basic_data_types.html",
   "identifier": "https://swcarpentry.github.io/python-novice-inflammation/instructor/02-variables_and_basic_data_types.html",
   "dateCreated": "2014-11-25",
-  "dateModified": "2026-07-10",
-  "datePublished": "2026-12-01"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>
