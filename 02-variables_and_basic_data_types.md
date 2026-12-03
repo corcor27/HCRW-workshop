@@ -350,50 +350,53 @@ What do you think is the benefits/disadvantages of deep learning?
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Tabular Models
+## What Is an AI Agent?
 
-Best For: Standard spreadsheet-style data (vitals logs, comprehensive metabolic panels, demographic registries).
-How it works: Optimised to process columns of numbers and categorical values rapidly without needing the massive computational power required for images or text.
+An AI agent is an autonomous software system that perceives its environment, reasons through complex goals, and takes actions using external tools without step-by-step human guidance. Unlike a standard chatbot that waits for a prompt and outputs text, an agent operates in a continuous loop until it completes a broader objective.
 
-### The Unique Challenge of Medical Tables
-Tabular data is messy because it is heterogeneous. In a single row for an ICU patient, a model must simultaneously process:
+| Feature | Standard Chatbot | AI Assistant | AI Agent |
+| :--- | :--- | :--- | :--- |
+| **Core Role** | Answers single questions | Helps draft or analyze on command | Plans and executes multi-step goals |
+| **Human Involvement** | High (prompts every turn) | Medium (guides each step) | Low (sets the goal and reviews results) |
+| **External Actions** | None (text output only) | Limited (basic search or file reading) | Broad (APIs, databases, code, emails) |
+| **Error Recovery** | Repeats or apologizes | Asks the user what to do next | Adjusts its plan and retries automatically |
 
-- Continuous Numerical Values: Lab results (e.g., Potassium: 4.2, WBC: 11.5).
-- Categorical Options: Non-numerical categories (e.g., Blood Type: O+, Sex: Female).
-- High-Cardinality Data: Hundreds of unique categorical codes (e.g., specific ICD-10 diagnostic codes).
-- Missing Data: The reality of medicine. A patient might not have had a specific rare lab test ordered, leaving that cell completely blank.
+### Core Anatomy of an AI Agent
 
-### The Gold Standard: Gradient Boosted Decision Trees (GBDTs)
-While we previously looked at Random Forests (where hundreds of trees vote simultaneously in parallel), the absolute kings of tabular data are Gradient Boosted Decision Trees (popularised by frameworks like XGBoost, LightGBM, and CatBoost).
-Instead of building trees independently, GBDTs build trees sequentially, with each new tree acting as a correction mechanism for the mistakes of the previous ones.
+An AI agent combines a Large Language Model (LLM) "brain" with four supporting pillars:
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/gradient_boost.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/ai_agent.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
 
-### The Error-Correction Mechanics
-Imagine we are training a model to predict a patient's total length of hospital stay (in days) based on their admission vitals:
+1. Perception: The inputs the agent monitors to understand its current state, such as user prompts, incoming emails, database updates, or sensor alerts.
 
-- Tree 1 (The Base Guess): Tree 1 looks at the data and makes a crude initial prediction. For Patient A, it predicts a stay of 5 days. However, the patient actually stays for 8 days.
-- Calculate the Residual: The model calculates the error (the residual):
-Actual (8) - Prediction (5) = +3 days 
-- Tree 2 (The Correction): Tree 2 is not trained to predict the total length of stay. It is trained specifically to predict the error (+3). If Tree 2 successfully predicts +2.5, the combined prediction of the model becomes:
-5+ 2.5 = 7.5 days
-- Iteration: This loop repeats hundreds of times. The final prediction formula updates sequentially:
-Fm (x) = Fm -1(x) + mhm(x)
-Where Fm-1(x) is the aggregated prediction from all previous trees, hm(x) is the new tree targeting the remaining errors, and $\gamma_m$ is a shrinking factor (learning rate) to prevent the model from overcorrecting too fast.
+2. Reasoning & Planning: The LLM breaks a vague objective into smaller sub-tasks, evaluates constraints, and decides the best order of operations.
 
+3. Memory:
 
-### Handling Categorical Data via Embeddings
-Traditional models struggle with text categories like "Diagnosis: Heart Failure." To process this, modern tabular architectures use Categorical Embeddings (similar to how Transformers process words).
-Instead of converting a diagnosis into a meaningless, arbitrary number, the model converts it into a small vector of floating numbers. During training, the model adjusts these numbers so that clinically similar diagnoses (like Heart Failure and Cardiomyopathy) end up with highly similar mathematical coordinates, helping the model generalise across related diseases.
-### Why Deep Learning Often Loses to Trees on Tables
-It surprises many clinicians to learn that for standard tabular data, deep artificial neural networks are frequently outperformed by basic tree-based models like XGBoost. There are three primary reasons for this:
+  - Short-term memory tracks progress within the current task so the agent does not repeat work.
 
-!["Are we dealing with supervised or unsupervised
-learning?"](fig/tableau_table.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+  - Long-term memory stores user preferences, past outcomes, and institutional knowledge across separate sessions.
 
+4. Tools & Action: The "hands" of the agent. Through APIs, web browsers, and code interpreters, the agent interacts with external software to make real-world changes.
 
-The Modern Exception (Tabular Transformers): In recent years, architectures like TabNet and FT-Transformer have brought self-attention mechanisms to tables, treating each column header like a token in a sentence. While powerful for massive datasets with hundreds of millions of rows, GBDTs remain the pragmatic benchmark for typical hospital-scale databases.
+### How Agents Think (The Execution Loop)
+
+Most modern agents rely on a ReAct loop rather than following a rigid, hard-coded script:
+
+- Step 1 — Goal: A user asks, "Book me a flight to London next Tuesday under £400 and add it to my calendar."
+- Step 2 — Thought: The agent realises it needs flight prices before touching the calendar.
+- Step 3 — Action: It calls a flight-search API for next Tuesday.
+- Step 4 — Observation: The API returns three flights; one costs £360.
+- Step 5 — Thought & Action: Since £360 meets the budget constraint, the agent calls the booking API, receives a confirmation code, and writes the event to the calendar API.
+
+### Common Agent Design Patterns
+
+As problems grow in complexity, developers organise agents into distinct architectures:
+
+- Single-Agent Systems: One model handles planning, tool calls, and verification on its own—best for focused, predictable tasks.
+- Multi-Agent Collaboration: Specialised agents divide labour. For example, a Researcher Agent gathers facts, a Writer Agent drafts a report, and a Critic Agent checks the draft for accuracy before delivery.
+- Human-in-the-Loop (HITL): The agent pauses execution and requests human approval before taking high-stakes actions, such as sending money, deleting records, or publishing external communications.
 
 
 ## Summary 
