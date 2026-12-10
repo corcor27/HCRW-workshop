@@ -332,8 +332,6 @@ learning?"](fig/the_translation_gap.png){alt="Flow Diagram for determining super
 - The Problem: The legal landscape remains undefined. If an algorithm misses a tumour on a mammogram, liability lines blur between the radiologist who signed off, the hospital that bought the tool, and the software company that engineered the model.
 - Prompt to use: "If a tool is labelled as a 'clinical decision support aid,' who is ultimately accountable when a missed finding causes patient harm?"
 
-
-
 ## Summary wrap-up
 
 Key Takeaway: Moving ML/AI out of a research lab and into a live clinical workflow isn't just a coding challenge. Success requires matching data types to the right model architectures, ensuring our technical systems can actually share data, and building clear interfaces that earn the trust of clinical teams.
