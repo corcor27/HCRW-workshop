@@ -112,36 +112,36 @@ Since hospitals constantly update their scanning equipment and software, how can
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
-## Case 2: Patient Risk Analysis & Tabular Prediction
+## Case 2: Automated Patient Triage & Physiological Forecasting
 
 **Core Concept**
 
-"In an intensive care setting, sepsis doesn't just hit a patient out of nowhere—it drops clues hours in advance. Predictive tabular models pull disparate data points straight from the electronic health record to flag a crashing patient before clinical decompensation becomes obvious."
+"Whether a patient is recovering on a hospital ward or at home after cardiac surgery, clinical deterioration rarely happens without warning—the challenge is spotting high-risk signals amidst noisy, incomplete, or overwhelming data streams. AI models tackle this by triaging incoming patient images for urgent review and forecasting interconnected vital sign trajectories to anticipate critical events before they occur."
 
 ### The Features & Mechanics
 
-- Vital Sign Trend Cross-Matching: Rather than setting off an alarm for a single isolated parameter, the model looks for complex multi-system trends over time. For instance, it flags when a subtle heart rate elevation occurs simultaneously with a downward drift in blood pressure.
-- Lab Value Concurrency: It ingests real-time lab updates, tracking indicators like steady white blood cell (WBC) count climbs or unexpected lactate level increases.
-- Demographic Context Filters: It weights these real-time signals against static risk factors, including age, chronic comorbidities, and recent surgical history, to output an updated risk score.
+- Automated Visual Wound Triage (WISDOM): Following cardiac surgery, patients upload smartphone wound photos and symptom surveys at days 7, 14, and 21. An AI module scans images for non-healing indicators—such as redness, gaping, unexpected fluid, or retained stitches—to flag urgent cases for priority nurse review, evaluated across a 120-patient randomised feasibility trial tracking safety, adherence ($\ge$80% target), and healthcare cost-effectiveness.
+- Correlated Multi-Trajectory Forecasting (TFT-multi): On inpatient wards, a unified Temporal Fusion Transformer models multiple physiological signals simultaneously rather than in isolation, exploiting clinical correlations between variables to accurately predict vital sign trajectories even when measurements are sparse or heavily missing.
+- Counterfactual Clinical Decision Support: Beyond passive risk scoring, multi-trajectory forecasting enables "what-if" simulations—such as predicting blood pressure dynamics in response to hypothetical vasopressor dosage adjustments—to help clinicians test interventions before applying them.
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/EHR_pred.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/Automated Patient Triage & Physiological Forecasting.jpeg){alt="Flow Diagram for determining supvervised vs unsupervised"}.
 
 
-## Vital Sign Forecasting
+## Digital Surgical Wound Monitoring with AI (WISDOM)
 
-While early detection of clinical deterioration significantly improves patient outcomes, traditional screening criteria rely primarily on static, "on-the-spot" vital sign measurements. This retrospective study investigated whether incorporating longitudinal trend values over time improves the prediction of severe adverse events (such as unexpected cardiac arrest or unplanned ICU admission) among hospitalized patients.
+While remote digital wound monitoring detects post-discharge surgical site infections early, reviewing incoming smartphone images creates a heavy workload for clinical staff. This study protocol outlines a two-centre, randomised feasibility trial to evaluate whether integrating an artificial intelligence (AI) triage module into a digital monitoring platform can safely prioritise concerning wound images for urgent clinician review.
 
 **Methodology**
 
-The study analyzed data from a cohort of 24,509 inpatients, comparing 54 patients who experienced adverse events (cases) against 3,116 eligible control patients. Researchers evaluated combinations of vital signs at two distinct timeframes: a baseline period (24–48 hours prior to the event) and a period near the event (0–8 hours prior, captured at the time of the patient's worst vital signs). Multivariable logistic regression and Area Under the Receiver Operating Characteristic (AUC) curves were utilized to measure predictive power.
+The trial will recruit 120 adult patients undergoing coronary artery bypass grafting (CABG) across two English cardiac centres, randomising them 1:1 to either standard postoperative wound care ($n=60$) or standard care plus 30 days of digital monitoring via the Isla platform ($n=60$). Intervention patients receive automated prompts at days 7, 14, and 21 to upload wound photos and complete a surveillance questionnaire; an AI module screens images for non-healing signs (such as redness, gaping, or retained sutures) and flags urgent cases for priority staff review. Outcomes are assessed at 30 and 60 days via surveys, interviews, phone calls, platform logs, and case note reviews.
 
 
-**Key Findings**
+**Key Endpoints & Progression Criteria**
 
-- Vital Sign Divergence: Compared to the control group, patients who experienced adverse events exhibited lower systolic blood pressure (SBP), higher heart rates (HR), and higher respiratory rates (RR). This deviation was highly pronounced near the event but was already observable at baseline.
-- Predictive Performance: Using static baseline measurements of SBP, HR, and RR yielded an AUC of 0.85 ($95\%\text{ CI: } 0.79\text{–}0.92$), which was significantly lower than the predictive power of measurements taken right before the event (AUC of 0.93, $95\%\text{ CI: } 0.88\text{–}0.97$).
-- The Value of Trends: When the dynamic delta/trend of the respiratory rate (RR) was added to the static baseline model, the predictive accuracy successfully rose to an AUC of 0.92 ($95\%\text{ CI: } 0.87\text{–}0.97$), closely matching the accuracy of near-event data.
+- Safety & Acceptability: Evaluates whether patient-submitted photos are of sufficient clinical quality for decision-making, alongside patient and staff satisfaction explored through surveys and qualitative interviews.
+- Feasibility Thresholds: Progression to a full-scale definitive trial requires meeting prespecified targets: at least 25% recruitment of eligible patients, at least 80% adherence (submitting $\ge$1 photo and questionnaire), and at least 60\% retention at follow-up.
+- Health Economics: Tracks clinician image-review times, NHS resource use (antibiotics, GP visits, readmissions), and quality-of-life scores (SF-6Dv2) to model the cost-effectiveness of the AI-assisted pathway.
 
 ## Evaluating In-hospital cardiac arrest (IHCA)
 
