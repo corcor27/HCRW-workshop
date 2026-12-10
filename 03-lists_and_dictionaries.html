@@ -232,8 +232,9 @@
 <li><a href="#clinical-studies">Clinical studies</a></li>
 <li><a href="#gemini">GEMINI</a></li>
 <li><a href="#masai">MASAI</a></li>
-<li><a href="#case-2-patient-risk-analysis-tabular-prediction">Case 2: Patient Risk Analysis &amp; Tabular Prediction</a></li>
-<li><a href="#vital-sign-forecasting">Vital Sign Forecasting</a></li>
+<li><a href="#case-2-automated-patient-triage-physiological-forecasting">Case 2: Automated Patient Triage &amp; Physiological
+Forecasting</a></li>
+<li><a href="#digital-surgical-wound-monitoring-with-ai-wisdom">Digital Surgical Wound Monitoring with AI (WISDOM)</a></li>
 <li><a href="#evaluating-in-hospital-cardiac-arrest-ihca">Evaluating In-hospital cardiac arrest (IHCA)</a></li>
 <li><a href="#case-3-microbiology-automated-screening">Case 3: Microbiology &amp; Automated Screening</a></li>
 <li><a href="#integration-of-total-laboratory-automation-tla-and-ai">Integration of Total Laboratory Automation (TLA) and AI</a></li>
@@ -331,7 +332,7 @@ Genomics</a></li>
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>ML/AI in Healthcare Applications</h1>
-        <p>Last updated on 2026-07-10 |
+        <p>Last updated on 2026-12-10 |
 
         <a href="https://github.com/corcor27/HCRW-workshop/edit/main/episodes/03-lists_and_dictionaries.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -362,7 +363,7 @@ the conflict?”</li>
 <div class="card-body">
 <div class="inner bordered">
 <h3 class="card-title">Objectives</h3>
-<ul><li>Analyze real-world case studies of AI proving clinical utility
+<ul><li>Analyse real-world case studies of AI proving clinical utility
 across imaging, risk scoring, and genomics.</li>
 <li>Understand how data inputs translate directly into predictive
 outputs in a clinical setting.</li>
@@ -394,8 +395,8 @@ instance, an obscured lesion might only be betrayed by the architectural
 distortion it causes in surrounding ligaments.</p>
 <p>Furthermore, breast cancer detection is inherently complicated by
 anatomical variations, such as dense breast tissue, which can easily
-conceal a tumor. Consequently, clinical screening protocols typically
-rely on a multimodal approach—combining various imaging techniques,
+conceal a tumour. Consequently, clinical screening protocols typically
+rely on a multi modal approach—combining various imaging techniques,
 blood tests, and biopsies. For the purposes of this case study, however,
 we will focus exclusively on the mammographic component.</p>
 <p>Machine learning and AI offer valuable clinical assistance in this
@@ -404,7 +405,7 @@ changes that the human eye might overlook. Additionally, unlike
 radiologists who face the cognitive fatigue of a demanding shift,
 computer vision models maintain consistent performance. This is not to
 suggest that ML/AI models are flawless; they are subject to their own
-limitations and biases, and unmonitored deployment could lead to
+limitations and biases, and un-monitored deployment could lead to
 catastrophic diagnostic errors.</p>
 <p>Therefore, its a trade off.</p>
 <div class="section level3">
@@ -419,8 +420,8 @@ malignant architectures.</li>
 hide behind or within dense breast tissue, acting as an automated second
 set of eyes to catch what human eyes could miss during fatigue
 periods.</li>
-</ul><p><img src="fig/OMI_benign.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
-<p><img src="fig/OMI-maglignant.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+</ul><p><img src="fig/OMI_benign.png" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
+<p><img src="fig/OMI-maglignant.png" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
 </div>
 </section><section><h2 class="section-heading" id="clinical-studies">Clinical studies<a class="anchor" aria-label="anchor" href="#clinical-studies"></a></h2>
 <hr class="half-width"><p>In this section, we examine two pivotal studies. The first is the
@@ -432,17 +433,17 @@ Intelligence) conducted in Sweden, which investigated the impact of
 incorporating ML/AI directly into the mammogram reading workflow.</p>
 </section><section><h2 class="section-heading" id="gemini">GEMINI<a class="anchor" aria-label="anchor" href="#gemini"></a></h2>
 <hr class="half-width"><p>The GEMINI study evaluated the prospective integration of an AI
-software tool, ‘Mia’, into the NHS breast screening workflow. Analyzing
-data from 10,889 women, the researchers utilized a combination of live
-integration and simulation modeling to assess 17 distinct operational
+software tool, ‘Mia’, into the NHS breast screening workflow. Analysing
+data from 10,889 women, the researchers utilised a combination of live
+integration and simulation modelling to assess 17 distinct operational
 workflows. It is worth noting that these 17 pathways did not rely on 17
 different AI models; rather, they represented minor procedural
 variations of the same underlying tool, tested individually or in
 combination to identify the most efficient implementation strategy.</p>
-<p>Broadly, these workflows can be categorized into two primary
+<p>Broadly, these workflows can be categorised into two primary
 strategies: automated triage and supplemental reading (augmenting the
 standard double-reading protocol). The study concluded that an
-AI-supported workflow significantly optimized clinical outcomes,
+AI-supported workflow significantly optimised clinical outcomes,
 increasing cancer detection by approximately 10.4% (equating to an
 additional 1 cancer detected per 1,000 women screened). Remarkably, this
 improvement was achieved while maintaining a stable recall rate and
@@ -476,12 +477,12 @@ without inflating the final recall rate.</li>
 <hr class="half-width"><p>The MASAI trial (Mammography Screening with Artificial Intelligence),
 conducted in Sweden, evaluated the integration of ML/AI into the
 screening workflow with the dual objectives of enhancing diagnostic
-accuracy and reducing screen-reading time. This randomized controlled
+accuracy and reducing screen-reading time. This randomised controlled
 trial enrolled approximately 80,000 women aged 40–80 across four
 screening sites, allocating participants in a 1:1 ratio to either an
 AI-supported screening workflow or the standard human double-reading
 protocol.</p>
-<p>The intervention utilized the Transpara system (version 1.7.0), which
+<p>The intervention utilised the Transpara system (version 1.7.0), which
 generates an examination-based malignancy risk score on a 10-level
 scale. This score was used to triage cases: examinations scoring 1–9
 were assigned to a single human reader, while a score of 10 mandated
@@ -519,14 +520,14 @@ consensus meetings.</p>
 continuous scale from 1 to 10. For ease of use, these were grouped into
 a 10-level discrete scale, calibrated so that roughly 10% of the total
 screening population fell into each score level.</li>
-<li>CAD Marks: To flag localized abnormalities like calcifications or
+<li>CAD Marks: To flag localised abnormalities like calcification’s or
 soft-tissue lesions, the system used a regional risk scale from 1 to
 98.</li>
 <li>Clutter Control: To prevent an overwhelming number of visual alerts
 from distracting the radiologists or causing unnecessary false alarms,
 CAD marks were heavily restricted. They were preconfigured to only
 appear on higher-risk scans (scores 8, 9, and 10), which accounted for
-about 30% of all cases and required a localized threshold score over
+about 30% of all cases and required a localised threshold score over
 42.</li>
 </ul><div class="section level3">
 <h3 id="papers">Papers<a class="anchor" aria-label="anchor" href="#papers"></a></h3>
@@ -558,61 +559,72 @@ model highlights a “hidden” risk that a human doctor cannot see?</p>
 </div>
 </div>
 </div>
-</section><section><h2 class="section-heading" id="case-2-patient-risk-analysis-tabular-prediction">Case 2: Patient Risk Analysis &amp; Tabular Prediction<a class="anchor" aria-label="anchor" href="#case-2-patient-risk-analysis-tabular-prediction"></a></h2>
+</section><section><h2 class="section-heading" id="case-2-automated-patient-triage-physiological-forecasting">Case 2: Automated Patient Triage &amp; Physiological
+Forecasting<a class="anchor" aria-label="anchor" href="#case-2-automated-patient-triage-physiological-forecasting"></a></h2>
 <hr class="half-width"><p><strong>Core Concept</strong></p>
-<p>“In an intensive care setting, sepsis doesn’t just hit a patient out
-of nowhere—it drops clues hours in advance. Predictive tabular models
-pull disparate data points straight from the electronic health record to
-flag a crashing patient before clinical decompensation becomes
-obvious.”</p>
+<p>“Whether a patient is recovering on a hospital ward or at home after
+cardiac surgery, clinical deterioration rarely happens without
+warning—the challenge is spotting high-risk signals amidst noisy,
+incomplete, or overwhelming data streams. AI models tackle this by
+triaging incoming patient images for urgent review and forecasting
+interconnected vital sign trajectories to anticipate critical events
+before they occur.”</p>
 <div class="section level3">
 <h3 id="the-features-mechanics">The Features &amp; Mechanics<a class="anchor" aria-label="anchor" href="#the-features-mechanics"></a></h3>
-<ul><li>Vital Sign Trend Cross-Matching: Rather than setting off an alarm
-for a single isolated parameter, the model looks for complex
-multi-system trends over time. For instance, it flags when a subtle
-heart rate elevation occurs simultaneously with a downward drift in
-blood pressure.</li>
-<li>Lab Value Concurrency: It ingests real-time lab updates, tracking
-indicators like steady white blood cell (WBC) count climbs or unexpected
-lactate level increases.</li>
-<li>Demographic Context Filters: It weights these real-time signals
-against static risk factors, including age, chronic comorbidities, and
-recent surgical history, to output an updated risk score.</li>
-</ul><p><img src="fig/EHR_pred.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+<ul><li>Automated Visual Wound Triage (WISDOM): Following cardiac surgery,
+patients upload smartphone wound photos and symptom surveys at days 7,
+14, and 21. An AI module scans images for non-healing indicators—such as
+redness, gaping, unexpected fluid, or retained stitches—to flag urgent
+cases for priority nurse review, evaluated across a 120-patient
+randomised feasibility trial tracking safety, adherence ($$80% target),
+and healthcare cost-effectiveness.</li>
+<li>Correlated Multi-Trajectory Forecasting (TFT-multi): On inpatient
+wards, a unified Temporal Fusion Transformer models multiple
+physiological signals simultaneously rather than in isolation,
+exploiting clinical correlations between variables to accurately predict
+vital sign trajectories even when measurements are sparse or heavily
+missing.</li>
+<li>Counterfactual Clinical Decision Support: Beyond passive risk
+scoring, multi-trajectory forecasting enables “what-if” simulations—such
+as predicting blood pressure dynamics in response to hypothetical
+vasopressor dosage adjustments—to help clinicians test interventions
+before applying them.</li>
+</ul><p><img src="fig/Automated%20Patient%20Triage%20&amp;%20Physiological%20Forecasting.jpeg" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
 </div>
-</section><section><h2 class="section-heading" id="vital-sign-forecasting">Vital Sign Forecasting<a class="anchor" aria-label="anchor" href="#vital-sign-forecasting"></a></h2>
-<hr class="half-width"><p>While early detection of clinical deterioration significantly
-improves patient outcomes, traditional screening criteria rely primarily
-on static, “on-the-spot” vital sign measurements. This retrospective
-study investigated whether incorporating longitudinal trend values over
-time improves the prediction of severe adverse events (such as
-unexpected cardiac arrest or unplanned ICU admission) among hospitalized
-patients.</p>
+</section><section><h2 class="section-heading" id="digital-surgical-wound-monitoring-with-ai-wisdom">Digital Surgical Wound Monitoring with AI (WISDOM)<a class="anchor" aria-label="anchor" href="#digital-surgical-wound-monitoring-with-ai-wisdom"></a></h2>
+<hr class="half-width"><p>While remote digital wound monitoring detects post-discharge surgical
+site infections early, reviewing incoming smartphone images creates a
+heavy workload for clinical staff. This study protocol outlines a
+two-centre, randomised feasibility trial to evaluate whether integrating
+an artificial intelligence (AI) triage module into a digital monitoring
+platform can safely prioritise concerning wound images for urgent
+clinician review.</p>
 <p><strong>Methodology</strong></p>
-<p>The study analyzed data from a cohort of 24,509 inpatients, comparing
-54 patients who experienced adverse events (cases) against 3,116
-eligible control patients. Researchers evaluated combinations of vital
-signs at two distinct timeframes: a baseline period (24–48 hours prior
-to the event) and a period near the event (0–8 hours prior, captured at
-the time of the patient’s worst vital signs). Multivariable logistic
-regression and Area Under the Receiver Operating Characteristic (AUC)
-curves were utilized to measure predictive power.</p>
-<p><strong>Key Findings</strong></p>
-<ul><li>Vital Sign Divergence: Compared to the control group, patients who
-experienced adverse events exhibited lower systolic blood pressure
-(SBP), higher heart rates (HR), and higher respiratory rates (RR). This
-deviation was highly pronounced near the event but was already
-observable at baseline.</li>
-<li>Predictive Performance: Using static baseline measurements of SBP,
-HR, and RR yielded an AUC of 0.85 (<span class="math inline">\(95\%\text{ CI: } 0.79\text{–}0.92\)</span>), which
-was significantly lower than the predictive power of measurements taken
-right before the event (AUC of 0.93, <span class="math inline">\(95\%\text{ CI: } 0.88\text{–}0.97\)</span>).</li>
-<li>The Value of Trends: When the dynamic delta/trend of the respiratory
-rate (RR) was added to the static baseline model, the predictive
-accuracy successfully rose to an AUC of 0.92 (<span class="math inline">\(95\%\text{ CI: } 0.87\text{–}0.97\)</span>),
-closely matching the accuracy of near-event data.</li>
+<p>The trial will recruit 120 adult patients undergoing coronary artery
+bypass grafting (CABG) across two English cardiac centres, randomising
+them 1:1 to either standard postoperative wound care (<span class="math inline">\(n=60\)</span>) or standard care plus 30 days of
+digital monitoring via the Isla platform (<span class="math inline">\(n=60\)</span>). Intervention patients receive
+automated prompts at days 7, 14, and 21 to upload wound photos and
+complete a surveillance questionnaire; an AI module screens images for
+non-healing signs (such as redness, gaping, or retained sutures) and
+flags urgent cases for priority staff review. Outcomes are assessed at
+30 and 60 days via surveys, interviews, phone calls, platform logs, and
+case note reviews.</p>
+<p><strong>Key Endpoints &amp; Progression Criteria</strong></p>
+<ul><li>Safety &amp; Acceptability: Evaluates whether patient-submitted
+photos are of sufficient clinical quality for decision-making, alongside
+patient and staff satisfaction explored through surveys and qualitative
+interviews.</li>
+<li>Feasibility Thresholds: Progression to a full-scale definitive trial
+requires meeting prespecified targets: at least 25% recruitment of
+eligible patients, at least 80% adherence (submitting $$1 photo and
+questionnaire), and at least 60% retention at follow-up.</li>
+<li>Health Economics: Tracks clinician image-review times, NHS resource
+use (antibiotics, GP visits, readmission’s), and quality-of-life scores
+(SF-6Dv2) to model the cost-effectiveness of the AI-assisted
+pathway.</li>
 </ul></section><section><h2 class="section-heading" id="evaluating-in-hospital-cardiac-arrest-ihca">Evaluating In-hospital cardiac arrest (IHCA)<a class="anchor" aria-label="anchor" href="#evaluating-in-hospital-cardiac-arrest-ihca"></a></h2>
-<hr class="half-width"><p>The core hypothesis is that jointly modeling these correlated
+<hr class="half-width"><p>The core hypothesis is that jointly modelling these correlated
 physiological variables enhances prediction accuracy, particularly for
 highly sparse variables with large amounts of missing data. The
 framework was validated using two distinct environments: the public
@@ -621,7 +633,7 @@ the authors conducted a case study applying the pipeline to forecast
 blood pressure dynamics in response to actual and counterfactual
 (hypothetical) vasopressor administrations.</p>
 <p><strong>Key Findings &amp; Contributions</strong></p>
-<ul><li>Global Multi-Trajectory Modeling: TFT-multi successfully shifts the
+<ul><li>Global Multi-Trajectory Modelling: TFT-multi successfully shifts the
 paradigm from isolated single-variable forecasting to a unified,
 multi-horizon global model capable of predicting an array of correlated
 vitals simultaneously.</li>
@@ -637,10 +649,11 @@ model’s potential as a decision-support tool capable of simulating
 patient responses to therapeutic interventions, such as adjusting
 pressor dosages.</li>
 </ul><p><strong>Papers</strong></p>
-<p>Tanii, R. et al. Impact of dynamic parameter of trends in vital signs
-on the prediction of serious events in hospitalized patients -a
-retrospective observational study. Resuscitation Plus 18, 100628
-(2024).</p>
+<p>Tanner J, Rochon M, Harris R, et al Digital wound monitoring with
+artificial intelligence to prioritise surgical wounds in cardiac surgery
+patients for priority or standard review: protocol for a randomised
+feasibility trial (WISDOM) BMJ Open 2024;14:e086486. doi:
+10.1136/bmjopen-2024-086486</p>
 <p>He, R. &amp; Chiang, J. N. Simultaneous forecasting of vital sign
 trajectories in the ICU. Sci Rep 15, 14996 (2025).</p>
 <div id="discussion-1" class="callout challenge">
@@ -674,10 +687,10 @@ backgrounds.</li>
 <li>Colony Architecture Mapping: The system evaluates geometric
 attributes—such as circularity, elevation, and border characteristics—to
 precisely classify sample morphology.</li>
-<li>Kinetic Growth Metrics: By analyzing time-lapse digital imagery, the
+<li>Kinetic Growth Metrics: By analysing time-lapse digital imagery, the
 system tracks growth velocity over specific hourly intervals,
-recognizing distinct bacterial strains by their colonization speed.</li>
-</ul><p><img src="fig/micro_automated.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+recognising distinct bacterial strains by their colonisation speed.</li>
+</ul><p><img src="fig/micro_automated.png" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
 </div>
 </section><section><h2 class="section-heading" id="integration-of-total-laboratory-automation-tla-and-ai">Integration of Total Laboratory Automation (TLA) and AI<a class="anchor" aria-label="anchor" href="#integration-of-total-laboratory-automation-tla-and-ai"></a></h2>
 <hr class="half-width"><p>Total Laboratory Automation (TLA) modernizes traditional
@@ -695,7 +708,7 @@ hardware procurement and foundational infrastructure overhauls.</li>
 laboratory instruments with existing legacy Laboratory Information
 Systems (LIS) remains a complex task.</li>
 <li>IT Infrastructure Constraints: A critical need exists for highly
-standardized information technology interfaces to support seamless,
+standardised information technology interfaces to support seamless,
 secure data flow.</li>
 </ul><p><strong>The Role of Artificial Intelligence</strong></p>
 <p>Recent advancements in machine learning—specifically convolutional
@@ -707,14 +720,14 @@ clinical benefits:</p>
 drastically reducing manual screening burdens.</li>
 <li>Enhanced Efficiency: Accelerates diagnostic turnaround times,
 leading to faster clinical interventions.</li>
-<li>Standardization: Eliminates human subjectivity and inter-observer
+<li>Standardisation: Eliminates human subjectivity and inter-observer
 variability in plate reading.</li>
-<li>Limitations &amp; Future Directions: While TLA and AI optimize
+<li>Limitations &amp; Future Directions: While TLA and AI optimise
 diagnostics by blending phenotypic and molecular methods, broader
 clinical adoption remains constrained by high costs and technical
 rigidities. To address this, the review emphasizes the necessity of
 molecular diagnostic stewardship—ensuring that these powerful, automated
-molecular tools are utilized selectively to maintain clinical relevance,
+molecular tools are utilised selectively to maintain clinical relevance,
 prevent over-testing, and preserve cost-effectiveness.</li>
 </ul></section><section><h2 class="section-heading" id="an-open-source-robotic-culturomics-platform-for-high-throughput-strain-isolation">An Open-Source Robotic Culturomics Platform for High-Throughput
 Strain Isolation<a class="anchor" aria-label="anchor" href="#an-open-source-robotic-culturomics-platform-for-high-throughput-strain-isolation"></a></h2>
@@ -729,7 +742,7 @@ high-throughput robotic strain isolation platform capable of rapidly
 generating bacterial isolates on demand. The framework integrates
 robotics with a novel machine learning approach that links colony
 morphology to high-resolution genomics. This allows the system to:</p>
-<ul><li>Maximize Cultured Diversity: Intelligent screening ensures a broad,
+<ul><li>Maximise Cultured Diversity: Intelligent screening ensures a broad,
 comprehensive representation of the sample’s microbial community.</li>
 <li>Targeted Picking: The AI guides a robotic arm to selectively isolate
 specific genera of interest based on real-time visual
@@ -794,10 +807,10 @@ paragraphs to catch mutations that cause rare diseases.”</p>
 small genetic sections at a time. Transformer architectures use
 self-attention to link a base mutation at one end of a chromosome
 directly to structural changes at the far end.</li>
-<li>Protein Folding Alterations: The model analyzes how these far-apart
+<li>Protein Folding Alterations: The model analyses how these far-apart
 sequence shifts interact to change final 3D protein structures,
 predicting whether a variant will disrupt normal cell function.</li>
-</ul><p><img src="fig/sequence.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+</ul><p><img src="fig/sequence.png" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
 </div>
 </section><section><h2 class="section-heading" id="genome-language-models-glms-and-the-transformer-architecture-in-genomics">Genome Language Models (gLMs) and the Transformer Architecture in
 Genomics<a class="anchor" aria-label="anchor" href="#genome-language-models-glms-and-the-transformer-architecture-in-genomics"></a></h2>
@@ -809,7 +822,7 @@ are shifting paradigms in computational biology.</p>
 <p><strong>Key Themes &amp; Applications</strong></p>
 <ul><li>Unsupervised Pretraining: Much like natural language processing
 (NLP) models learn grammar by reading vast corpora of text, gLMs
-leverage unsupervised pretraining on massive genomic sequences to learn
+leverage unsupervised pre-training on massive genomic sequences to learn
 the underlying rules of DNA, RNA, and proteins.</li>
 <li>Zero-and Few-Shot Learning: A major strength of these architectures
 is their ability to perform downstream genomic tasks (such as variant
@@ -818,7 +831,7 @@ no task-specific fine-tuning data.</li>
 <li>Targeted Biological Problems: The review highlights open questions
 in genomics—such as structural variations, functional annotations, and
 complex sequence dependencies—that are highly amenable to gLM
-modeling.</li>
+modelling.</li>
 </ul><p><strong>Strengths, Limitations &amp; Future Trajectories</strong>
 While the Transformer architecture excels at capturing long-range
 contextual relationships within genetic data, it faces distinct
@@ -826,20 +839,20 @@ challenges, such as quadratic computational scaling with sequence length
 (<span class="math inline">\(O(N^2)\)</span> context windows). The
 review evaluates these architectural constraints along with the systemic
 limitations of current gLMs (e.g., handling non-coding regions and
-structural context). Ultimately, the material serves as a roadmap for
+structural context). Ultimately, the material serves as a road map for
 both computer scientists and computational biologists, detailing current
 trends and looking toward next-generation architectures designed to
 scale beyond standard Transformers for comprehensive genomic
-modeling.</p>
+modelling.</p>
 </section><section><h2 class="section-heading" id="transformer-models-for-multiscale-and-multimodal-genomics">Transformer Models for Multiscale and Multimodal Genomics<a class="anchor" aria-label="anchor" href="#transformer-models-for-multiscale-and-multimodal-genomics"></a></h2>
 <hr class="half-width"><p>Transformer-based architectures are rapidly emerging as foundational
-tools for integrating and analyzing complex biological data. This
+tools for integrating and analysing complex biological data. This
 Perspective traces their evolution from simple, single-modality
-(unimodal) systems to massive, multimodal foundation models capable of
+(unimodal) systems to massive, multi modal foundation models capable of
 jointly processing genomic sequences, single-cell transcriptomics, and
 spatial data.</p>
-<p><strong>Categorization &amp; Capabilities</strong></p>
-<p>The authors organize current transformer models into three distinct
+<p><strong>Categorisation &amp; Capabilities</strong></p>
+<p>The authors organise current transformer models into three distinct
 tiers. Across these tiers, the models are evaluated on their capacity
 for:</p>
 <ul><li>Structural Learning &amp; Representation Transfer: Learning the
@@ -852,12 +865,12 @@ imputation.</li>
 particularly regarding tokenization (how biological sequences are
 chunked into readable data), computational scalability, and model
 interpretability. To navigate these challenges, the review highlights
-emerging AI techniques, including masked modeling and contrastive
+emerging AI techniques, including masked modelling and contrastive
 learning, which draw inspiration from broader Large Language Model (LLM)
 research.</p>
 <p><strong>Practical Application &amp; Future Vision</strong></p>
 <p>To encourage wider adoption among researchers, the paper provides
-practical, code-based primers utilizing open-source implementations and
+practical, code-based primers utilising open-source implementations and
 public datasets. Finally, looking toward the future, the authors propose
 the design of a modular “Super Transformer.” This next-generation
 architecture would leverage cross-attention mechanisms to seamlessly
@@ -899,13 +912,13 @@ powerful models from being used in every single hospital tomorrow?”</p>
 </div>
 </div>
 </div>
-<p><img src="fig/the_translation_gap.png" alt="Flow Diagram for determining supvervised vs unsupervised" class="figure">.</p>
+<p><img src="fig/the_translation_gap.png" alt="Flow Diagram for determining supervised vs unsupervised" class="figure">.</p>
 </div>
 <div class="section level3">
 <h3 id="technical-barriers-data-silos-interoperability">Technical Barriers (Data Silos &amp; Interoperability)<a class="anchor" aria-label="anchor" href="#technical-barriers-data-silos-interoperability"></a></h3>
 <ul><li><p>The Problem: Hospital systems rarely talk to each other
 seamlessly. A model trained to perfection on an Epic EHR platform at a
-major academic center often fails completely when deployed on a Cerner
+major academic centre often fails completely when deployed on a Cerner
 platform at a rural community hospital.</p></li>
 <li><p>Prompt to use: “If a model relies on structured lab inputs, what
 happens when it encounters a hospital where those specific labs are
@@ -917,14 +930,14 @@ quickly turn off or ignore the system entirely. Additionally, a lack of
 explainability leads to a “black box” issue where physicians don’t trust
 a recommendation they can’t verify.</p></li>
 <li><p>Prompt to use: “Would you feel comfortable altering a patient’s
-care plan based on an AI alert if the model couldn’t show you the data
+care plan based on an AI alert if the model couldn’t’t show you the data
 reasoning behind its decision?” ### Legal &amp; Regulatory Barriers
 (Liability &amp; Accountability)</p></li>
 <li><p>The Problem: The legal landscape remains undefined. If an
-algorithm misses a tumor on a mammogram, liability lines blur between
+algorithm misses a tumour on a mammogram, liability lines blur between
 the radiologist who signed off, the hospital that bought the tool, and
 the software company that engineered the model.</p></li>
-<li><p>Prompt to use: “If a tool is labeled as a ‘clinical decision
+<li><p>Prompt to use: “If a tool is labelled as a ‘clinical decision
 support aid,’ who is ultimately accountable when a missed finding causes
 patient harm?”</p></li>
 </ul></div>
@@ -941,14 +954,14 @@ that earn the trust of clinical teams.</p>
 <h2 class="callout-header">Key Points</h2>
 <div class="callout-inner">
 <div class="callout-content">
-<ul><li>Computer Vision (Breast Cancer): Models analyze pixel-level
+<ul><li>Computer Vision (Breast Cancer): Models analyse pixel-level
 gradients and density variations to flag early-stage microcalcifications
 that human eyes might miss during a long shift.</li>
 <li>Predictive Analytics (Sepsis/Risk): Tabular models monitor
 continuous streams of patient vitals over time, spotting early systemic
 trends (like dropping blood pressure paired with rising heart rate)
 hours before full clinical onset.</li>
-<li>Genomics (Sequence Data): Algorithms treat DNA sequences (<span class="math inline">\(A, T, C, G\)</span>) like languages, utilizing
+<li>Genomics (Sequence Data): Algorithms treat DNA sequences (<span class="math inline">\(A, T, C, G\)</span>) like languages, utilising
 transformer models to find long-range genetic mutations linked to rare
 diseases.</li>
 </ul></div>
@@ -992,7 +1005,7 @@ diseases.</li>
         <p>Materials licensed under <a href="LICENSE.html">CC-BY 4.0</a> by the authors</p>
 
         <p>Template licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="external-link">CC-BY 4.0</a> by <a href="https://carpentries.org/" class="external-link">The Carpentries</a></p>
-        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.2)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
+        <p>Built with <a href="https://github.com/carpentries/sandpaper/tree/" class="external-link">sandpaper (0.21.3)</a>, <a href="https://github.com/carpentries/pegboard/tree/" class="external-link">pegboard (0.8.0)</a>, and <a href="https://github.com/carpentries/varnish/tree/" class="external-link">varnish (1.1.4)</a></p>
 		</div>
 		</footer></div> <!-- / div.container -->
 	<div id="to-top">
@@ -1014,8 +1027,8 @@ diseases.</li>
   "url": "https://swcarpentry.github.io/python-novice-inflammation/03-lists_and_dictionaries.html",
   "identifier": "https://swcarpentry.github.io/python-novice-inflammation/03-lists_and_dictionaries.html",
   "dateCreated": "2014-11-25",
-  "dateModified": "2026-07-10",
-  "datePublished": "2026-12-08"
+  "dateModified": "2026-12-10",
+  "datePublished": "2026-12-10"
 }
 
   </script><script>
