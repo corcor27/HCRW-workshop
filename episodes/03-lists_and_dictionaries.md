@@ -6,7 +6,7 @@ exercises: 15
 
 ::::::::::::::::::::::::::::::::::::::: objectives
 
-- Analyze real-world case studies of AI proving clinical utility across imaging, risk scoring, and genomics.
+- Analyse real-world case studies of AI proving clinical utility across imaging, risk scoring, and genomics.
 - Understand how data inputs translate directly into predictive outputs in a clinical setting.
 - Identify the real-world operational bottlenecks that keep validated models out of the clinic.
 
@@ -32,9 +32,9 @@ specific examples to highlight how ML/AI can handle many different types of medi
 
 Mammography interpretation is notoriously challenging. A radiologist may review over a hundred scans a day, searching for indicators such as microcalcifications—tiny calcium deposits that often represent the earliest signs of breast cancer. Beyond identifying clearly defined regions, radiologists must detect subtle structural anomalies; for instance, an obscured lesion might only be betrayed by the architectural distortion it causes in surrounding ligaments.
 
-Furthermore, breast cancer detection is inherently complicated by anatomical variations, such as dense breast tissue, which can easily conceal a tumor. Consequently, clinical screening protocols typically rely on a multimodal approach—combining various imaging techniques, blood tests, and biopsies. For the purposes of this case study, however, we will focus exclusively on the mammographic component.
+Furthermore, breast cancer detection is inherently complicated by anatomical variations, such as dense breast tissue, which can easily conceal a tumour. Consequently, clinical screening protocols typically rely on a multi modal approach—combining various imaging techniques, blood tests, and biopsies. For the purposes of this case study, however, we will focus exclusively on the mammographic component.
 
-Machine learning and AI offer valuable clinical assistance in this domain due to their proven capacity for detecting highly subtle tissue changes that the human eye might overlook. Additionally, unlike radiologists who face the cognitive fatigue of a demanding shift, computer vision models maintain consistent performance. This is not to suggest that ML/AI models are flawless; they are subject to their own limitations and biases, and unmonitored deployment could lead to catastrophic diagnostic errors.
+Machine learning and AI offer valuable clinical assistance in this domain due to their proven capacity for detecting highly subtle tissue changes that the human eye might overlook. Additionally, unlike radiologists who face the cognitive fatigue of a demanding shift, computer vision models maintain consistent performance. This is not to suggest that ML/AI models are flawless; they are subject to their own limitations and biases, and un-monitored deployment could lead to catastrophic diagnostic errors.
 
 Therefore, its a trade off.
 
@@ -46,10 +46,10 @@ Therefore, its a trade off.
 
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/OMI_benign.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/OMI_benign.png){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/OMI-maglignant.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/OMI-maglignant.png){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 ## Clinical studies
 
@@ -59,9 +59,9 @@ Intelligence) conducted in Sweden, which investigated the impact of incorporatin
 
 ## GEMINI
 
-The GEMINI study evaluated the prospective integration of an AI software tool, 'Mia', into the NHS breast screening workflow. Analyzing data from 10,889 women, the researchers utilized a combination of live integration and simulation modeling to assess 17 distinct operational workflows. It is worth noting that these 17 pathways did not rely on 17 different AI models; rather, they represented minor procedural variations of the same underlying tool, tested individually or in combination to identify the most efficient implementation strategy.
+The GEMINI study evaluated the prospective integration of an AI software tool, 'Mia', into the NHS breast screening workflow. Analysing data from 10,889 women, the researchers utilised a combination of live integration and simulation modelling to assess 17 distinct operational workflows. It is worth noting that these 17 pathways did not rely on 17 different AI models; rather, they represented minor procedural variations of the same underlying tool, tested individually or in combination to identify the most efficient implementation strategy.
 
-Broadly, these workflows can be categorized into two primary strategies: automated triage and supplemental reading (augmenting the standard double-reading protocol). The study concluded that an AI-supported workflow significantly optimized clinical outcomes, increasing cancer detection by approximately 10.4% (equating to an additional 1 cancer detected per 1,000 women screened). Remarkably, this improvement was achieved while maintaining a stable recall rate and reducing the overall reader workload by 31%.
+Broadly, these workflows can be categorised into two primary strategies: automated triage and supplemental reading (augmenting the standard double-reading protocol). The study concluded that an AI-supported workflow significantly optimised clinical outcomes, increasing cancer detection by approximately 10.4% (equating to an additional 1 cancer detected per 1,000 women screened). Remarkably, this improvement was achieved while maintaining a stable recall rate and reducing the overall reader workload by 31%.
 
 Additional findings:
 
@@ -73,9 +73,9 @@ Additional findings:
 
 ## MASAI
 
-The MASAI trial (Mammography Screening with Artificial Intelligence), conducted in Sweden, evaluated the integration of ML/AI into the screening workflow with the dual objectives of enhancing diagnostic accuracy and reducing screen-reading time. This randomized controlled trial enrolled approximately 80,000 women aged 40–80 across four screening sites, allocating participants in a 1:1 ratio to either an AI-supported screening workflow or the standard human double-reading protocol.
+The MASAI trial (Mammography Screening with Artificial Intelligence), conducted in Sweden, evaluated the integration of ML/AI into the screening workflow with the dual objectives of enhancing diagnostic accuracy and reducing screen-reading time. This randomised controlled trial enrolled approximately 80,000 women aged 40–80 across four screening sites, allocating participants in a 1:1 ratio to either an AI-supported screening workflow or the standard human double-reading protocol.
 
-The intervention utilized the Transpara system (version 1.7.0), which generates an examination-based malignancy risk score on a 10-level scale. This score was used to triage cases: examinations scoring 1–9 were assigned to a single human reader, while a score of 10 mandated standard double reading. Radiologists had access to the AI risk scores for all examinations, alongside computer-aided detection (CAD) marks for scans scoring between 8 and 10.
+The intervention utilised the Transpara system (version 1.7.0), which generates an examination-based malignancy risk score on a 10-level scale. This score was used to triage cases: examinations scoring 1–9 were assigned to a single human reader, while a score of 10 mandated standard double reading. Radiologists had access to the AI risk scores for all examinations, alongside computer-aided detection (CAD) marks for scans scoring between 8 and 10.
 
 Key Results & Clinical Findings:
 
@@ -92,8 +92,8 @@ A key objective in this study design was managing automation bias. The researche
 The technical setup of the AI system worked as follows:
 
 - Malignancy Risk Scores: The AI provided an exam-level score on a continuous scale from 1 to 10. For ease of use, these were grouped into a 10-level discrete scale, calibrated so that roughly 10% of the total screening population fell into each score level.
-- CAD Marks: To flag localized abnormalities like calcifications or soft-tissue lesions, the system used a regional risk scale from 1 to 98.
-- Clutter Control: To prevent an overwhelming number of visual alerts from distracting the radiologists or causing unnecessary false alarms, CAD marks were heavily restricted. They were preconfigured to only appear on higher-risk scans (scores 8, 9, and 10), which accounted for about 30% of all cases and required a localized threshold score over 42.
+- CAD Marks: To flag localised abnormalities like calcification's or soft-tissue lesions, the system used a regional risk scale from 1 to 98.
+- Clutter Control: To prevent an overwhelming number of visual alerts from distracting the radiologists or causing unnecessary false alarms, CAD marks were heavily restricted. They were preconfigured to only appear on higher-risk scans (scores 8, 9, and 10), which accounted for about 30% of all cases and required a localised threshold score over 42.
 
 
 ### Papers
@@ -125,7 +125,7 @@ Since hospitals constantly update their scanning equipment and software, how can
 - Counterfactual Clinical Decision Support: Beyond passive risk scoring, multi-trajectory forecasting enables "what-if" simulations—such as predicting blood pressure dynamics in response to hypothetical vasopressor dosage adjustments—to help clinicians test interventions before applying them.
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/Automated Patient Triage & Physiological Forecasting.jpeg){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/Automated Patient Triage & Physiological Forecasting.jpeg){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 
 ## Digital Surgical Wound Monitoring with AI (WISDOM)
@@ -141,22 +141,22 @@ The trial will recruit 120 adult patients undergoing coronary artery bypass graf
 
 - Safety & Acceptability: Evaluates whether patient-submitted photos are of sufficient clinical quality for decision-making, alongside patient and staff satisfaction explored through surveys and qualitative interviews.
 - Feasibility Thresholds: Progression to a full-scale definitive trial requires meeting prespecified targets: at least 25% recruitment of eligible patients, at least 80% adherence (submitting $\ge$1 photo and questionnaire), and at least 60\% retention at follow-up.
-- Health Economics: Tracks clinician image-review times, NHS resource use (antibiotics, GP visits, readmissions), and quality-of-life scores (SF-6Dv2) to model the cost-effectiveness of the AI-assisted pathway.
+- Health Economics: Tracks clinician image-review times, NHS resource use (antibiotics, GP visits, readmission's), and quality-of-life scores (SF-6Dv2) to model the cost-effectiveness of the AI-assisted pathway.
 
 ## Evaluating In-hospital cardiac arrest (IHCA)
 
-The core hypothesis is that jointly modeling these correlated physiological variables enhances prediction accuracy, particularly for highly sparse variables with large amounts of missing data. The framework was validated using two distinct environments: the public MIMIC dataset and an independent institutional dataset. Additionally, the authors conducted a case study applying the pipeline to forecast blood pressure dynamics in response to actual and counterfactual (hypothetical) vasopressor administrations.
+The core hypothesis is that jointly modelling these correlated physiological variables enhances prediction accuracy, particularly for highly sparse variables with large amounts of missing data. The framework was validated using two distinct environments: the public MIMIC dataset and an independent institutional dataset. Additionally, the authors conducted a case study applying the pipeline to forecast blood pressure dynamics in response to actual and counterfactual (hypothetical) vasopressor administrations.
 
 **Key Findings & Contributions**
 
-- Global Multi-Trajectory Modeling: TFT-multi successfully shifts the paradigm from isolated single-variable forecasting to a unified, multi-horizon global model capable of predicting an array of correlated vitals simultaneously.
+- Global Multi-Trajectory Modelling: TFT-multi successfully shifts the paradigm from isolated single-variable forecasting to a unified, multi-horizon global model capable of predicting an array of correlated vitals simultaneously.
 - Performance & Efficiency: Validation across both public and independent cohorts demonstrated that TFT-multi achieves competitive predictive performance and high computational efficiency compared to current state-of-the-art tools.
 - Robustness to Missing Data: By exploiting the clinical correlations between variables, the model provides more accurate predictions even when faced with significant data missingness.
 - Clinical Utility (What-If Analysis): The case study demonstrates the model's potential as a decision-support tool capable of simulating patient responses to therapeutic interventions, such as adjusting pressor dosages.
 
 **Papers**
 
-Tanii, R. et al. Impact of dynamic parameter of trends in vital signs on the prediction of serious events in hospitalized patients -a retrospective observational study. Resuscitation Plus 18, 100628 (2024).
+Tanner J, Rochon M, Harris R, et al Digital wound monitoring with artificial intelligence to prioritise surgical wounds in cardiac surgery patients for priority or standard review: protocol for a randomised feasibility trial (WISDOM) BMJ Open 2024;14:e086486. doi: 10.1136/bmjopen-2024-086486 
 
 He, R. & Chiang, J. N. Simultaneous forecasting of vital sign trajectories in the ICU. Sci Rep 15, 14996 (2025).
 
@@ -180,10 +180,10 @@ Consider the sheer volume of negative agar plates a microbiology lab processes d
 
 - Color Segmentation: The model isolates specific hue ranges to distinguish bacterial types or hemolytic reactions against various agar backgrounds.
 - Colony Architecture Mapping: The system evaluates geometric attributes—such as circularity, elevation, and border characteristics—to precisely classify sample morphology.
-- Kinetic Growth Metrics: By analyzing time-lapse digital imagery, the system tracks growth velocity over specific hourly intervals, recognizing distinct bacterial strains by their colonization speed.
+- Kinetic Growth Metrics: By analysing time-lapse digital imagery, the system tracks growth velocity over specific hourly intervals, recognising distinct bacterial strains by their colonisation speed.
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/micro_automated.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/micro_automated.png){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 ## Integration of Total Laboratory Automation (TLA) and AI
 
@@ -195,7 +195,7 @@ Drawing from institutional experience, the review outlines the primary technical
 
 - High Capital Investment: Significant upfront costs are required for hardware procurement and foundational infrastructure overhauls.
 - Interoperability Deficits: Interfacing proprietary, third-party laboratory instruments with existing legacy Laboratory Information Systems (LIS) remains a complex task.
-- IT Infrastructure Constraints: A critical need exists for highly standardized information technology interfaces to support seamless, secure data flow.
+- IT Infrastructure Constraints: A critical need exists for highly standardised information technology interfaces to support seamless, secure data flow.
 
 **The Role of Artificial Intelligence**
 
@@ -203,8 +203,8 @@ Recent advancements in machine learning—specifically convolutional neural netw
 
 - Workload Reduction: Automatically triages negative or normal plates, drastically reducing manual screening burdens.
 - Enhanced Efficiency: Accelerates diagnostic turnaround times, leading to faster clinical interventions.
-- Standardization: Eliminates human subjectivity and inter-observer variability in plate reading.
-- Limitations & Future Directions: While TLA and AI optimize diagnostics by blending phenotypic and molecular methods, broader clinical adoption remains constrained by high costs and technical rigidities. To address this, the review emphasizes the necessity of molecular diagnostic stewardship—ensuring that these powerful, automated molecular tools are utilized selectively to maintain clinical relevance, prevent over-testing, and preserve cost-effectiveness.
+- Standardisation: Eliminates human subjectivity and inter-observer variability in plate reading.
+- Limitations & Future Directions: While TLA and AI optimise diagnostics by blending phenotypic and molecular methods, broader clinical adoption remains constrained by high costs and technical rigidities. To address this, the review emphasizes the necessity of molecular diagnostic stewardship—ensuring that these powerful, automated molecular tools are utilised selectively to maintain clinical relevance, prevent over-testing, and preserve cost-effectiveness.
 
 ## An Open-Source Robotic Culturomics Platform for High-Throughput Strain Isolation
 
@@ -214,7 +214,7 @@ In microbiome research, cultivating pure bacterial cultures is vital for mechani
 
 To overcome these limitations, researchers developed an open-source, high-throughput robotic strain isolation platform capable of rapidly generating bacterial isolates on demand. The framework integrates robotics with a novel machine learning approach that links colony morphology to high-resolution genomics. This allows the system to:
 
-- Maximize Cultured Diversity: Intelligent screening ensures a broad, comprehensive representation of the sample's microbial community.
+- Maximise Cultured Diversity: Intelligent screening ensures a broad, comprehensive representation of the sample's microbial community.
 - Targeted Picking: The AI guides a robotic arm to selectively isolate specific genera of interest based on real-time visual characteristics.
 
 **Key Applications & Findings**
@@ -254,10 +254,10 @@ While this frees up human experts to focus on complex, dangerous, or rare bacter
 ### The Features & Mechanics
 
 - Long-Range Dependency Tracking: Traditional tools can only look at small genetic sections at a time. Transformer architectures use self-attention to link a base mutation at one end of a chromosome directly to structural changes at the far end.
-- Protein Folding Alterations: The model analyzes how these far-apart sequence shifts interact to change final 3D protein structures, predicting whether a variant will disrupt normal cell function.
+- Protein Folding Alterations: The model analyses how these far-apart sequence shifts interact to change final 3D protein structures, predicting whether a variant will disrupt normal cell function.
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/sequence.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/sequence.png){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 ## Genome Language Models (gLMs) and the Transformer Architecture in Genomics
 
@@ -265,32 +265,32 @@ Drawing a direct structural analogy between human natural language and the biolo
 
 **Key Themes & Applications**
 
-- Unsupervised Pretraining: Much like natural language processing (NLP) models learn grammar by reading vast corpora of text, gLMs leverage unsupervised pretraining on massive genomic sequences to learn the underlying rules of DNA, RNA, and proteins.
+- Unsupervised Pretraining: Much like natural language processing (NLP) models learn grammar by reading vast corpora of text, gLMs leverage unsupervised pre-training on massive genomic sequences to learn the underlying rules of DNA, RNA, and proteins.
 - Zero-and Few-Shot Learning: A major strength of these architectures is their ability to perform downstream genomic tasks (such as variant effect prediction or regulatory element identification) with little to no task-specific fine-tuning data.
-- Targeted Biological Problems: The review highlights open questions in genomics—such as structural variations, functional annotations, and complex sequence dependencies—that are highly amenable to gLM modeling.
+- Targeted Biological Problems: The review highlights open questions in genomics—such as structural variations, functional annotations, and complex sequence dependencies—that are highly amenable to gLM modelling.
 
 **Strengths, Limitations & Future Trajectories**
 While the Transformer architecture excels at capturing long-range contextual relationships within genetic data, it faces distinct challenges, such as quadratic computational scaling with sequence length ($O(N^2)$ context windows). The review evaluates these architectural constraints along with the systemic limitations of current gLMs (e.g., handling non-coding regions and structural context).
-Ultimately, the material serves as a roadmap for both computer scientists and computational biologists, detailing current trends and looking toward next-generation architectures designed to scale beyond standard Transformers for comprehensive genomic modeling.
+Ultimately, the material serves as a road map for both computer scientists and computational biologists, detailing current trends and looking toward next-generation architectures designed to scale beyond standard Transformers for comprehensive genomic modelling.
 
 ## Transformer Models for Multiscale and Multimodal Genomics
 
-Transformer-based architectures are rapidly emerging as foundational tools for integrating and analyzing complex biological data. This Perspective traces their evolution from simple, single-modality (unimodal) systems to massive, multimodal foundation models capable of jointly processing genomic sequences, single-cell transcriptomics, and spatial data.
+Transformer-based architectures are rapidly emerging as foundational tools for integrating and analysing complex biological data. This Perspective traces their evolution from simple, single-modality (unimodal) systems to massive, multi modal foundation models capable of jointly processing genomic sequences, single-cell transcriptomics, and spatial data.
 
-**Categorization & Capabilities**
+**Categorisation & Capabilities**
 
-The authors organize current transformer models into three distinct tiers. Across these tiers, the models are evaluated on their capacity for:
+The authors organise current transformer models into three distinct tiers. Across these tiers, the models are evaluated on their capacity for:
 
 - Structural Learning & Representation Transfer: Learning the underlying biological "grammar" and applying it to new datasets.
 - Downstream Tasks: Executing specific clinical and research tasks, such as automated cell annotation, phenotypic prediction, and data imputation.
 
 **Challenges & Emerging Innovations**
 
-Scaling transformers for biological data introduces unique hurdles, particularly regarding tokenization (how biological sequences are chunked into readable data), computational scalability, and model interpretability. To navigate these challenges, the review highlights emerging AI techniques, including masked modeling and contrastive learning, which draw inspiration from broader Large Language Model (LLM) research.
+Scaling transformers for biological data introduces unique hurdles, particularly regarding tokenization (how biological sequences are chunked into readable data), computational scalability, and model interpretability. To navigate these challenges, the review highlights emerging AI techniques, including masked modelling and contrastive learning, which draw inspiration from broader Large Language Model (LLM) research.
 
 **Practical Application & Future Vision**
 
-To encourage wider adoption among researchers, the paper provides practical, code-based primers utilizing open-source implementations and public datasets. Finally, looking toward the future, the authors propose the design of a modular "Super Transformer." This next-generation architecture would leverage cross-attention mechanisms to seamlessly integrate highly diverse, heterogeneous biological modalities, serving as a roadmap for the future of computational genomics.
+To encourage wider adoption among researchers, the paper provides practical, code-based primers utilising open-source implementations and public datasets. Finally, looking toward the future, the authors propose the design of a modular "Super Transformer." This next-generation architecture would leverage cross-attention mechanisms to seamlessly integrate highly diverse, heterogeneous biological modalities, serving as a roadmap for the future of computational genomics.
 
 ### Papers
 
@@ -317,20 +317,20 @@ How can we change or improve these AI models so they can handle massive amounts 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 !["Are we dealing with supervised or unsupervised
-learning?"](fig/the_translation_gap.png){alt="Flow Diagram for determining supvervised vs unsupervised"}.
+learning?"](fig/the_translation_gap.png){alt="Flow Diagram for determining supervised vs unsupervised"}.
 
 ### Technical Barriers (Data Silos & Interoperability)
 
-- The Problem: Hospital systems rarely talk to each other seamlessly. A model trained to perfection on an Epic EHR platform at a major academic center often fails completely when deployed on a Cerner platform at a rural community hospital.
+- The Problem: Hospital systems rarely talk to each other seamlessly. A model trained to perfection on an Epic EHR platform at a major academic centre often fails completely when deployed on a Cerner platform at a rural community hospital.
 - Prompt to use: "If a model relies on structured lab inputs, what happens when it encounters a hospital where those specific labs are written as free-text notes?"
 ### Cultural Barriers (Clinician Distrust & Alarm Fatigue)
 
 - The Problem: Clinicians face constant alert fatigue. If an AI model flags a sepsis risk with a high false-positive rate, doctors will quickly turn off or ignore the system entirely. Additionally, a lack of explainability leads to a "black box" issue where physicians don't trust a recommendation they can't verify.
-- Prompt to use: "Would you feel comfortable altering a patient's care plan based on an AI alert if the model couldn't show you the data reasoning behind its decision?"
+- Prompt to use: "Would you feel comfortable altering a patient's care plan based on an AI alert if the model couldn't't show you the data reasoning behind its decision?"
 ### Legal & Regulatory Barriers (Liability & Accountability)
 
-- The Problem: The legal landscape remains undefined. If an algorithm misses a tumor on a mammogram, liability lines blur between the radiologist who signed off, the hospital that bought the tool, and the software company that engineered the model.
-- Prompt to use: "If a tool is labeled as a 'clinical decision support aid,' who is ultimately accountable when a missed finding causes patient harm?"
+- The Problem: The legal landscape remains undefined. If an algorithm misses a tumour on a mammogram, liability lines blur between the radiologist who signed off, the hospital that bought the tool, and the software company that engineered the model.
+- Prompt to use: "If a tool is labelled as a 'clinical decision support aid,' who is ultimately accountable when a missed finding causes patient harm?"
 
 
 
@@ -341,9 +341,9 @@ Key Takeaway: Moving ML/AI out of a research lab and into a live clinical workfl
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
 
-- Computer Vision (Breast Cancer): Models analyze pixel-level gradients and density variations to flag early-stage microcalcifications that human eyes might miss during a long shift.
+- Computer Vision (Breast Cancer): Models analyse pixel-level gradients and density variations to flag early-stage microcalcifications that human eyes might miss during a long shift.
 - Predictive Analytics (Sepsis/Risk): Tabular models monitor continuous streams of patient vitals over time, spotting early systemic trends (like dropping blood pressure paired with rising heart rate) hours before full clinical onset.
-- Genomics (Sequence Data): Algorithms treat DNA sequences ($A, T, C, G$) like languages, utilizing transformer models to find long-range genetic mutations linked to rare diseases.
+- Genomics (Sequence Data): Algorithms treat DNA sequences ($A, T, C, G$) like languages, utilising transformer models to find long-range genetic mutations linked to rare diseases.
 ::::::::::::::::::::::::::::::::::::::::::::::::::
 
 
