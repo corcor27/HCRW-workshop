@@ -120,9 +120,9 @@ Since hospitals constantly update their scanning equipment and software, how can
 
 ### The Features & Mechanics
 
-- Automated Visual Wound Triage (WISDOM): Following cardiac surgery, patients upload smartphone wound photos and symptom surveys at days 7, 14, and 21. An AI module scans images for non-healing indicators—such as redness, gaping, unexpected fluid, or retained stitches—to flag urgent cases for priority nurse review, evaluated across a 120-patient randomised feasibility trial tracking safety, adherence ($\ge$80% target), and healthcare cost-effectiveness.
+- Automated Visual Wound Triage (WISDOM): Following cardiac surgery, patients upload smartphone wound photos and symptom surveys at days 7, 14, and 21. An AI module scans images for non-healing indicators—such as redness, gaping, unexpected fluid, or retained stitches—to flag urgent cases for priority nurse review, evaluated across a 120-patient randomised feasibility trial tracking safety, adherence (≥80% target), and healthcare cost-effectiveness.
 - Correlated Multi-Trajectory Forecasting (TFT-multi): On inpatient wards, a unified Temporal Fusion Transformer models multiple physiological signals simultaneously rather than in isolation, exploiting clinical correlations between variables to accurately predict vital sign trajectories even when measurements are sparse or heavily missing.
-- Counterfactual Clinical Decision Support: Beyond passive risk scoring, multi-trajectory forecasting enables "what-if" simulations—such as predicting blood pressure dynamics in response to hypothetical vasopressor dosage adjustments—to help clinicians test interventions before applying them.
+- Counterfactual Clinical Decision Support: Beyond passive risk scoring, multi-trajectory forecasting enables "what-if" simulations such as predicting blood pressure dynamics in response to hypothetical vasopressor dosage adjustments to help clinicians test interventions before applying them.
 
 !["Are we dealing with supervised or unsupervised
 learning?"](fig/Automated Patient Triage & Physiological Forecasting.jpeg){alt="Flow Diagram for determining supervised vs unsupervised"}.
@@ -140,7 +140,7 @@ The trial will recruit 120 adult patients undergoing coronary artery bypass graf
 **Key Endpoints & Progression Criteria**
 
 - Safety & Acceptability: Evaluates whether patient-submitted photos are of sufficient clinical quality for decision-making, alongside patient and staff satisfaction explored through surveys and qualitative interviews.
-- Feasibility Thresholds: Progression to a full-scale definitive trial requires meeting prespecified targets: at least 25% recruitment of eligible patients, at least 80% adherence (submitting $\ge$1 photo and questionnaire), and at least 60\% retention at follow-up.
+- Feasibility Thresholds: Progression to a full-scale definitive trial requires meeting prespecified targets: at least 25% recruitment of eligible patients, at least 80% adherence (submitting ≥1 photo and questionnaire), and at least 60\% retention at follow-up.
 - Health Economics: Tracks clinician image-review times, NHS resource use (antibiotics, GP visits, readmission's), and quality-of-life scores (SF-6Dv2) to model the cost-effectiveness of the AI-assisted pathway.
 
 ## Evaluating In-hospital cardiac arrest (IHCA)
@@ -249,7 +249,7 @@ While this frees up human experts to focus on complex, dangerous, or rare bacter
 
 **Core Concept**
 
-"We've all heard how Large Language Models analyze sentences to guess the next word. In genomics, we apply that exact same logic. We treat human DNA bases—A, T, C, and G—as letters, and long gene sequences as paragraphs to catch mutations that cause rare diseases."
+"We've all heard how Large Language Models analyse sentences to guess the next word. In genomics, we apply that exact same logic. We treat human DNA bases—A, T, C, and G—as letters, and long gene sequences as paragraphs to catch mutations that cause rare diseases."
 
 ### The Features & Mechanics
 
